@@ -67,6 +67,7 @@ jobs:
           so=$PWD/vendor/phasync/phasync/ext/phasync-$v-nts-x86_64-glibc.so
           test -f "$so"
           FI_DRIVER=generic php -d extension=$so vendor/bin/phpunit
+          FI_DRIVER=native php -d extension=$so vendor/bin/phpunit
 
       # Swoole's stream hook makes mysqli cooperative, so it always has the native driver.
       - name: Tests, native driver
